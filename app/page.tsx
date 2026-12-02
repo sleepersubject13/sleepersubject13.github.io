@@ -1,297 +1,560 @@
 import type { ReactNode } from "react";
+import { CochleaShowcase } from "./components/CochleaShowcase";
+import { GisavaShowcase } from "./components/GisavaShowcase";
+import { MobifiGallery } from "./components/MobifiGallery";
+import { SiteHeader } from "./components/SiteHeader";
+import {
+  EXPERIENCE,
+  LINKS,
+  OPEN_SOURCE_CONTRIBUTIONS,
+  SKILL_CATEGORIES
+} from "./data/portfolio";
 
-const skills = [
-  { name: "C++", icon: "cpp", group: "Systems" },
-  { name: "CMake", icon: "cmake", group: "Systems" },
-  { name: "Flutter", icon: "flutter", group: "Mobile" },
-  { name: "Dart", icon: "dart", group: "Mobile" },
-  { name: "TypeScript", icon: "ts", group: "Web" },
-  { name: "JavaScript", icon: "js", group: "Web" },
-  { name: "React", icon: "react", group: "Web" },
-  { name: "Next.js", icon: "nextjs", group: "Web" },
-  { name: "Supabase", icon: "supabase", group: "Backend" },
-  { name: "Firebase", icon: "firebase", group: "Backend" },
-  { name: "AWS", icon: "aws", group: "Cloud" },
-  { name: "Git", icon: "git", group: "Tools" }
-];
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
-}
-
-function SectionLabel({ number, children }: { number: string; children: ReactNode }) {
+function SectionHeader({
+  code,
+  title,
+  aside
+}: {
+  code: string;
+  title: ReactNode;
+  aside?: string;
+}) {
   return (
-    <div className="section-label">
-      <span>{number}</span>
-      <span className="section-rule" />
-      <span>{children}</span>
+    <div className="section-header">
+      <div className="section-kicker">
+        <span className="section-code">[{code}]</span>
+        <span className="section-hatch" aria-hidden="true" />
+      </div>
+      <div className="section-title-row">
+        <h2>{title}</h2>
+        {aside ? <p className="section-aside">{aside}</p> : null}
+      </div>
     </div>
   );
 }
 
+const HERO_INDEX = [
+  { code: "01", label: "Selected Work", note: "C++20, Solidity, Flutter, Web", href: "#work" },
+  { code: "02", label: "ETHGlobal Brussels", note: "Travel Protocol & ZK awards", href: "#ethglobal" },
+  { code: "03", label: "Experience", note: "Halvari, DeTrip, MobiFi", href: "#experience" },
+  { code: "04", label: "Open Source", note: "web3dart merged PR #170", href: "#open-source" },
+  { code: "05", label: "Technologies", note: "Categorized stack", href: "#stack" },
+  { code: "06", label: "Exploring & Contact", note: "Systems & links", href: "#about" }
+];
+
 export default function Home() {
   return (
-    <main>
-      <div className="site-shell">
-        <nav className="nav">
-          <a className="wordmark" href="#top" aria-label="Jimkelly home">JM<span>·</span></a>
-          <div className="nav-links">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#stack">Stack</a>
-            <a href="#contact" className="nav-contact">Say hello <Arrow diagonal /></a>
-          </div>
-        </nav>
+    <div className="page-frame" id="top">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
 
-        <section className="hero" id="top">
-          <div className="hero-topline">
-            <span><i className="status-dot" /> AVAILABLE FOR THE RIGHT OPPORTUNITY</span>
-            <span className="hero-index">PORTFOLIO / 2026</span>
-          </div>
+      <SiteHeader />
 
+      <main id="main-content">
+        <section className="hero-section">
           <div className="hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">SOFTWARE ENGINEER <span>BASED IN NAIROBI, KENYA</span></p>
-              <h1>Making<br />software <em>make</em><br />sense<span className="lime-period">.</span></h1>
+            <div className="hero-main">
+              <div className="hero-eyebrow-row">
+                <span className="pixel-badge badge-orange">JIMKELLY NZIOKA</span>
+                <span className="mono-meta">SOFTWARE DEVELOPER // NAIROBI, KENYA</span>
+              </div>
+
+              <h1 className="hero-title">
+                Building software from <span className="accent-ink">application</span>{" "}
+                interfaces down to <span className="accent-orange">threads &amp; contracts.</span>
+              </h1>
+
               <p className="hero-intro">
-                I build thoughtful digital products, from the interfaces people use
-                to the systems that make them work.
+                I work across the stack: shipping production Flutter and Next.js applications,
+                integrating payments and databases, writing Solidity smart contracts, and building
+                multi-threaded C++20 systems to understand what happens underneath the abstractions.
               </p>
+
               <div className="hero-actions">
-                <a className="button button-dark" href="#work">Explore my work <Arrow /></a>
-                <a className="text-link" href="https://linkedin.com/in/jimkelly-nzioka-3890b33b2" target="_blank" rel="noreferrer">Let&apos;s connect <Arrow diagonal /></a>
+                <a className="btn-primary" href="#work">
+                  EXPLORE SELECTED WORK <span aria-hidden="true">-&gt;</span>
+                </a>
+                <a
+                  className="btn-secondary"
+                  href={LINKS.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GITHUB <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className="btn-secondary"
+                  href={LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LINKEDIN <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
 
-            <div className="hero-art" aria-label="Abstract technical illustration">
-              <div className="art-orbit orbit-one" />
-              <div className="art-orbit orbit-two" />
-              <div className="art-cross cross-a">+</div>
-              <div className="art-cross cross-b">+</div>
-              <div className="art-coordinate">01° 17&apos; S<br />36° 49&apos; E</div>
-              <div className="art-core">
-                <span className="core-small">IDEAS IN</span>
-                <span className="core-symbol">{"{ }"}</span>
-                <span className="core-small">SYSTEMS OUT</span>
+            <aside className="hero-cartridge" aria-label="Portfolio directory and focus">
+              <div className="cartridge-top">
+                <span>SYS_INDEX // 2026</span>
+                <span>01° 17&apos; S / 36° 49&apos; E</span>
               </div>
-              <div className="art-vertical">CURIOSITY / CRAFT / CODE</div>
-              <div className="art-stamp">BUILT<br />WITH<br /><b>INTENT.</b></div>
-            </div>
-          </div>
 
-          <div className="hero-bottom">
-            <span>SCROLL TO EXPLORE</span>
-            <span className="scroll-line" />
-            <span className="hero-note">MOBILE &nbsp; / &nbsp; WEB &nbsp; / &nbsp; SYSTEMS</span>
-          </div>
-        </section>
-
-        <section className="intro-strip" id="about">
-          <div className="intro-mark">A bit of<br /><span>context.</span></div>
-          <p>
-            I&apos;m Jimkelly, a software engineer who enjoys moving between product
-            engineering and the details beneath the surface. My work has taken me
-            through mobile apps, web platforms, payments and Web3. Lately, I&apos;ve
-            been spending more time with Modern C++ and concurrent systems.
-          </p>
-          <div className="intro-aside">CURIOUS BY DEFAULT.<br />PRACTICAL BY DESIGN.</div>
-        </section>
-
-        <section className="work-section section-pad" id="work">
-          <SectionLabel number="01">SELECTED WORK</SectionLabel>
-          <div className="section-heading-row">
-            <h2>Things I&apos;ve<br /><em>put into motion.</em></h2>
-            <p className="section-aside">A few projects that reflect how I think, build and solve problems.</p>
-          </div>
-
-          <article className="project project-featured">
-            <div className="project-visual cxx-visual">
-              <div className="visual-top"><span>PROJECT / 001</span><span>C++ / SYSTEMS</span></div>
-              <div className="code-window">
-                <div className="window-bar"><i /><i /><i /><span>ride_hailing.hpp</span></div>
-                <div className="code-lines">
-                  <p><b>01</b> <span className="code-purple">class</span> DispatchEngine {"{"}</p>
-                  <p><b>02</b> &nbsp; <span className="code-blue">std::shared_mutex</span> m_mutex;</p>
-                  <p><b>03</b> &nbsp; <span className="code-purple">Driver*</span> dispatch_nearest_driver() {"{"}</p>
-                  <p><b>04</b> &nbsp;&nbsp;&nbsp; <span className="code-green">std::lock</span>(...);</p>
-                  <p><b>05</b> &nbsp; {"}"}</p>
-                  <p><b>06</b> {"}"};</p>
+              <div className="cartridge-focus">
+                <span className="cartridge-label">CORE FOCUS</span>
+                <div className="focus-grid">
+                  <span>Modern C++20</span>
+                  <span>Concurrency</span>
+                  <span>Flutter / Dart</span>
+                  <span>Solidity / EVM</span>
+                  <span>TypeScript / Web</span>
+                  <span>System Design</span>
                 </div>
               </div>
-              <div className="visual-foot"><span>THREAD-SAFE THINKING</span><span>01 — 04</span></div>
-            </div>
-            <div className="project-info">
-              <div className="project-meta"><span>01 / SYSTEMS PROGRAMMING</span><span>PERSONAL PROJECT</span></div>
-              <h3>Concurrent<br /><em>Ride-Hailing Engine</em></h3>
-              <p>A multithreaded ride-hailing simulation exploring the parts of software you don&apos;t see: shared state, synchronization, mutex hierarchies and deadlock avoidance.</p>
-              <div className="tag-row"><span>Modern C++</span><span>Concurrency</span><span>CMake</span></div>
-              <a className="project-link" href="https://github.com/sleepersubject13/cxx-ride-hailing-engine" target="_blank" rel="noreferrer">Explore repository <Arrow diagonal /></a>
-            </div>
-          </article>
 
-          <div className="project-grid">
-            <article className="project-card">
-              <div className="card-art property-art">
-                <div className="property-ui">
-                  <div className="property-ui-top"><span>HOME / FOUND</span><span>⌕</span></div>
-                  <div className="property-photo"><span>FIND YOUR<br />NEXT PLACE.</span></div>
-                  <div className="property-lines"><i /><i /><i /></div>
-                  <div className="property-bottom"><b>LISTING 024</b><span>↗</span></div>
+              <nav className="cartridge-nav" aria-label="Section index">
+                <span className="cartridge-label">JUMP TO SECTION</span>
+                <ol className="index-list">
+                  {HERO_INDEX.map((item) => (
+                    <li key={item.code}>
+                      <a href={item.href} className="index-link">
+                        <span className="index-code">{item.code}</span>
+                        <span className="index-title">{item.label}</span>
+                        <span className="index-note">{item.note}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </aside>
+          </div>
+        </section>
+
+        <div className="zine-divider" aria-hidden="true">
+          <div className="zine-divider-inner">
+            <span>C++20 THREADS</span>
+            <span>/</span>
+            <span>SOLIDITY &amp; FOUNDRY</span>
+            <span>/</span>
+            <span>FLUTTER &amp; DART</span>
+            <span>/</span>
+            <span>NEXT.JS &amp; TYPESCRIPT</span>
+            <span>/</span>
+            <span>OPEN SOURCE</span>
+          </div>
+        </div>
+
+        <section className="content-section" id="work">
+          <SectionHeader
+            code="01 // SELECTED WORK"
+            title="Projects &amp; shipped systems."
+            aside="Systems programming, smart contracts, mobile products, and web applications built in production and independent research."
+          />
+
+          <div className="work-stack">
+            <CochleaShowcase />
+
+            <GisavaShowcase />
+
+            <div className="work-split-grid">
+              <article className="editorial-card halvari-card">
+                <div className="card-top-bar">
+                  <span className="pixel-badge badge-ink">PROJECT 03</span>
+                  <span className="mono-meta">FLUTTER / SUPABASE / M-PESA</span>
                 </div>
-                <span className="card-art-label">PRODUCT ENGINEERING / 02</span>
-              </div>
-              <div className="project-card-body">
-                <div className="project-meta"><span>02 / MOBILE + BACKEND</span><span>INDEPENDENT BUILD</span></div>
-                <h3>Property marketplace</h3>
-                <p>Designed, built and released a Kenyan property marketplace as a solo developer, including the app, backend, payments and production releases.</p>
-                <div className="tag-row"><span>Flutter</span><span>Supabase</span><span>M-Pesa</span></div>
-              </div>
-            </article>
 
-            <article className="project-card">
-              <div className="card-art detrip-art">
-                <img
-                  className="detrip-screenshot"
-                  src="/images/detrip-landing.jpg"
-                  alt="DeTrip travel website landing page"
-                  loading="lazy"
-                />
-                <span className="screenshot-label">DETRIP / WEB PLATFORM</span>
+                <h3>Kenyan Property Marketplace</h3>
+
+                <p className="project-summary">
+                  Mobile property discovery and listing platform built and shipped as Lead Developer
+                  at Halvari Technologies.
+                </p>
+
+                <p className="project-detail">
+                  Owned the Flutter client architecture, backend data model, payment integrations,
+                  and production store releases. Built on Supabase and PostgreSQL with Row Level
+                  Security policies, RPCs, paginated filtered search, Pesapal and M-Pesa payment
+                  workflows, Twilio SMS authentication, media uploads, notifications, and moderation
+                  tools including user blocking and fraud reporting.
+                </p>
+
+                <div className="halvari-spec-box">
+                  <div className="spec-box-head">DELIVERY SCOPE</div>
+                  <ul className="square-list">
+                    <li>Flutter mobile client &amp; production releases</li>
+                    <li>PostgreSQL RLS policies, functions &amp; filtered search RPCs</li>
+                    <li>M-Pesa, Pesapal &amp; Twilio SMS auth integration</li>
+                  </ul>
+                </div>
+
+                <div className="tech-line tech-line-paper">
+                  <span>Flutter</span>
+                  <span>Supabase</span>
+                  <span>PostgreSQL</span>
+                  <span>M-Pesa</span>
+                </div>
+              </article>
+
+              <article className="editorial-card detrip-card">
+                <div className="card-top-bar">
+                  <span className="pixel-badge badge-crimson">PROJECT 04</span>
+                  <span className="mono-meta">NEXT.JS / TYPESCRIPT / POLYGON</span>
+                </div>
+
+                <div className="screenshot-frame">
+                  <img
+                    src="/images/detrip-landing.jpg"
+                    alt="DeTrip Web3 hotel booking website landing page"
+                    loading="lazy"
+                    className="detrip-img"
+                  />
+                  <div className="frame-caption">
+                    <span>DETRIP WEB PLATFORM</span>
+                    <span>LANDING &amp; SEARCH INTERFACE</span>
+                  </div>
+                </div>
+
+                <h3>DeTrip</h3>
+
+                <p className="project-summary">
+                  Web3 travel platform connecting global hotel inventory with both fiat and
+                  cryptocurrency checkout.
+                </p>
+
+                <p className="project-detail">
+                  Built hotel search and booking experiences using Next.js, React, and TypeScript,
+                  wiring backend booking APIs to dual payment providers and Polygon-based NFT
+                  membership, rewards, and cashback tier workflows.
+                </p>
+
+                <div className="tech-line tech-line-paper">
+                  <span>Next.js</span>
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Polygon</span>
+                </div>
+              </article>
+            </div>
+
+            <article className="mobifi-showcase">
+              <div className="mobifi-header">
+                <div>
+                  <div className="project-kicker-row">
+                    <span className="pixel-badge badge-ink">PROJECT 05</span>
+                    <span className="mono-meta">FLUTTER / DART / FIREBASE / WEB3</span>
+                  </div>
+                  <h3 className="project-heading">MobiFi Parking Application</h3>
+                </div>
+
+                <p className="mobifi-summary">
+                  European mobile parking application built in Flutter and Dart. Shipped parking
+                  discovery, REST API integrations, Firebase and PostgreSQL-backed workflows,
+                  and smart contract reward mechanics connected to the MoFi token ecosystem.
+                </p>
               </div>
-              <div className="project-card-body">
-                <div className="project-meta"><span>03 / WEB + WEB3</span><span>DETRIP</span></div>
-                <h3>Travel, with a different key</h3>
-                <p>Contributed to a Web3 travel platform connecting hotel bookings, crypto payments and on-chain membership rewards.</p>
-                <div className="tag-row"><span>Next.js</span><span>TypeScript</span><span>Polygon</span></div>
-              </div>
+
+              <MobifiGallery />
             </article>
           </div>
+        </section>
 
-          <article className="project project-wide">
-            <div className="wide-number">04</div>
-            <div>
-              <div className="project-meta"><span>MOBILE ENGINEERING</span><span>MOBIFI</span></div>
-              <h3>Making parking<br /><em>a little smarter.</em></h3>
+        <section className="brussels-poster" id="ethglobal">
+          <div className="poster-shell">
+            <div className="poster-top-strip">
+              <span className="pixel-badge badge-orange">02 // ETHGLOBAL BRUSSELS 2024</span>
+              <span className="mono-meta">JULY 12-14, 2024 // BRUSSELS, BELGIUM</span>
             </div>
-            <div className="wide-copy">
-              <p>Worked on a Flutter parking application for European users, integrating REST APIs, Firebase and reward functionality tied to the MoFi token ecosystem.</p>
-              <div className="tag-row"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Web3</span></div>
-            </div>
-          </article>
 
-          <div className="mobifi-gallery" aria-label="MobiFi mobile application screenshots">
-            <div className="gallery-heading">
-              <span>INSIDE THE APP</span>
-              <span>THREE SCREENS / MOBIFI</span>
-            </div>
-            <div className="mobifi-screens">
-              <figure className="mobifi-screen">
-                <img src="/images/mobifi-01.jpg" alt="MobiFi mobile app screenshot 1" loading="lazy" />
-                <figcaption><span>01</span> MOBIFI APP</figcaption>
-              </figure>
-              <figure className="mobifi-screen">
-                <img src="/images/mobifi-02.jpg" alt="MobiFi mobile app screenshot 2" loading="lazy" />
-                <figcaption><span>02</span> MOBIFI APP</figcaption>
-              </figure>
-              <figure className="mobifi-screen">
-                <img src="/images/mobifi-03.jpg" alt="MobiFi mobile app screenshot 3" loading="lazy" />
-                <figcaption><span>03</span> MOBIFI APP</figcaption>
-              </figure>
+            <div className="poster-grid">
+              <div className="poster-copy">
+                <p className="poster-kicker">TEAM MOBIFI // TRAVEL PROTOCOL</p>
+                <h2>
+                  Privacy-preserving travel verification with{" "}
+                  <span className="poster-highlight">zero-knowledge proofs.</span>
+                </h2>
+
+                <p className="poster-description">
+                  At ETHGlobal Brussels 2024, I worked alongside the MobiFi team on Travel Protocol,
+                  exploring how zero-knowledge proofs can support travel and hotel booking
+                  verification. Instead of exposing underlying personal data to every party in a
+                  booking flow, the prototype explored how users could prove relevant attributes
+                  privately.
+                </p>
+
+                <p className="poster-description">
+                  I spent the hackathon digging into zero-knowledge proof workflows and wiring up
+                  the application experience with the team. Travel Protocol earned two sponsor
+                  awards from Worldcoin and Polygon.
+                </p>
+
+                <div className="awards-board" aria-label="ETHGlobal Brussels awards">
+                  <div className="award-plaque">
+                    <span className="award-rank">01</span>
+                    <div>
+                      <span className="award-sponsor">WORLDCOIN</span>
+                      <strong>Most Creative Use Case</strong>
+                    </div>
+                  </div>
+                  <div className="award-plaque">
+                    <span className="award-rank">02</span>
+                    <div>
+                      <span className="award-sponsor">POLYGON</span>
+                      <strong>Second Place, Best zkDApp</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="poster-links">
+                  <a
+                    className="btn-arcade"
+                    href={LINKS.ethglobalShowcase}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    TRAVEL PROTOCOL ON ETHGLOBAL <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    className="cert-link"
+                    href={LINKS.ethglobalCertificate}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View award certificate <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="poster-photo-column">
+                <figure className="poster-photo-frame">
+                  <img
+                    src="/images/ethglobal-brussels.jpg"
+                    alt="Jimkelly Nzioka and MobiFi teammate at ETHGlobal Brussels 2024 demo wall"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <span>ETHGLOBAL BRUSSELS DEMO WALL</span>
+                    <span>MOBIFI TEAM // 2024</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="brussels-section">
-          <div className="brussels-top">
-            <SectionLabel number="02">A MOMENT IN THE JOURNEY</SectionLabel>
-            <span className="brussels-coordinate">BRUSSELS, BELGIUM / 2024</span>
+        <section className="content-section" id="experience">
+          <SectionHeader
+            code="03 // EXPERIENCE"
+            title="Where I have worked."
+            aside="Production engineering roles across mobile applications, backend integrations, Web3 products, and team delivery."
+          />
+
+          <div className="experience-ledger">
+            {EXPERIENCE.map((job) => (
+              <article className="exp-row" key={job.company}>
+                <div className="exp-meta">
+                  <span className="exp-index">{job.index}</span>
+                  <div>
+                    <div className="exp-period">{job.period}</div>
+                    <div className="exp-location">{job.location}</div>
+                  </div>
+                </div>
+
+                <div className="exp-body">
+                  <div className="exp-heading">
+                    <h3>{job.company}</h3>
+                    <span className="exp-role">{job.role}</span>
+                  </div>
+                  <p className="exp-summary">{job.summary}</p>
+                  <ul className="square-list">
+                    {job.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="tech-line tech-line-paper">
+                    {job.stack.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="brussels-grid">
-            <div className="brussels-copy">
-              <p className="eyebrow">ETHGLOBAL BRUSSELS</p>
-              <h2>Built together.<br /><em>Recognised together.</em></h2>
-              <p className="brussels-description">
-                At ETHGlobal Brussels 2024, I worked with the MobiFi team on Travel Protocol,
-                a project exploring privacy-preserving travel experiences. The work received
-                recognition from both Polygon and Worldcoin.
-              </p>
-              <div className="award-list">
-                <div><span className="award-star">✳</span><p><b>Most Creative Use Case</b><small>Worldcoin</small></p></div>
-                <div><span className="award-star">✳</span><p><b>2nd Place, Best zkDApp</b><small>Polygon</small></p></div>
-              </div>
-              <a className="light-link" href="https://ethglobal.com/showcase/travel-protocol-1skiq" target="_blank" rel="noreferrer">See the project on ETHGlobal <Arrow diagonal /></a>
-             <div>
-               <a
-                className="certificate-link"
-                href="/documents/ethglobal-brussels-2024-certificate.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View award certificate <span aria-hidden="true">↗</span>
-              </a>
-             </div>
-            </div>
-            <div className="brussels-photo-wrap">
-              <img
-                className="brussels-photo"
-                src="/images/ethglobal-brussels.jpg"
-                alt="MobiFi team at ETHGlobal Brussels 2024"
-                loading="lazy"
-              />
-              <div className="photo-caption"><span>AFTER THE DEMO</span><span>ETHGLOBAL / 2024</span></div>
-            </div>
-          </div>
-          <div className="brussels-bottom"><span>GOOD WORK IS A TEAM SPORT.</span><span>BRUSSELS, 2024 — A GOOD ONE TO REMEMBER.</span></div>
         </section>
 
-        <section className="stack-section section-pad" id="stack">
-          <SectionLabel number="03">TOOLS OF THE TRADE</SectionLabel>
-          <div className="section-heading-row">
-            <h2>Fluent in a few<br /><em>different worlds.</em></h2>
-            <p className="section-aside">The tools I use to turn ideas into working software. A few things are still in the workshop.</p>
+        <section className="content-section section-tinted" id="open-source">
+          <SectionHeader
+            code="04 // OPEN SOURCE"
+            title="Upstream contributions."
+            aside="Fixing rough edges encountered while building real applications."
+          />
+
+          <div className="oss-list">
+            {OPEN_SOURCE_CONTRIBUTIONS.map((item) => (
+              <article className="oss-card" key={item.prUrl}>
+                <div className="oss-card-top">
+                  <div className="oss-repo-meta">
+                    <span className="pixel-badge badge-yuzu">{item.status}</span>
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="oss-repo-link"
+                    >
+                      {item.repo} <span aria-hidden="true">↗</span>
+                    </a>
+                    <span className="mono-meta">{item.type}</span>
+                  </div>
+                  <span className="oss-pr-num">{item.prNumber}</span>
+                </div>
+
+                <h3 className="oss-pr-title">
+                  <code>{item.prTitle}</code>
+                </h3>
+
+                <p className="project-summary">{item.summary}</p>
+                <p className="project-detail">{item.details}</p>
+
+                <div className="oss-card-foot">
+                  <a
+                    className="arcade-link arcade-link-dark"
+                    href={item.prUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    VIEW MERGED PR ON GITHUB <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="skills-grid">
-            {skills.map((skill) => (
-              <div className="skill" key={skill.name}>
-                <img src={`https://skillicons.dev/icons?i=${skill.icon}`} alt="" loading="lazy" />
-                <span>{skill.name}</span>
-                <small>{skill.group}</small>
+        </section>
+
+        <section className="content-section" id="stack">
+          <SectionHeader
+            code="05 // TECHNOLOGIES"
+            title="Tools in the rack."
+            aside="Grouped by domain rather than arbitrary proficiency scores."
+          />
+
+          <div className="skill-racks">
+            {SKILL_CATEGORIES.map((category) => (
+              <div className="skill-rack" key={category.code}>
+                <div className="rack-header">
+                  <span className="rack-code">{category.code}</span>
+                  <div>
+                    <h3>{category.title}</h3>
+                    <p>{category.note}</p>
+                  </div>
+                </div>
+
+                <div className="rack-items">
+                  {category.items.map((skill) => (
+                    <div className="skill-tile" key={skill.name}>
+                      {skill.icon ? (
+                        <img
+                          src={`https://skillicons.dev/icons?i=${skill.icon}`}
+                          alt={`${skill.name} icon`}
+                          width={40}
+                          height={40}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="skill-fallback" aria-hidden="true">
+                          {skill.fallbackBadge ?? skill.name.slice(0, 4).toUpperCase()}
+                        </span>
+                      )}
+                      <span>{skill.name}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-          <div className="exploring"><span className="exploring-dot" /> CURRENTLY EXPLORING <b>SFML</b><span className="exploring-note">Graphics / Multimedia / C++</span></div>
         </section>
 
-        <section className="about-section section-pad">
-          <SectionLabel number="04">A LITTLE ABOUT HOW I WORK</SectionLabel>
+        <section className="content-section section-tinted" id="about">
+          <SectionHeader
+            code="06 // CURRENTLY EXPLORING"
+            title="How I think about software."
+          />
+
           <div className="about-grid">
-            <h2>Curiosity is<br />part of the <em>toolkit.</em></h2>
-            <div className="about-copy">
-              <p>I like understanding why something works, not just how to make it work. That curiosity has taken me from shipping Flutter applications to building web products, integrating payment systems and exploring the mechanics of concurrent C++ programs.</p>
-              <p>I value clear thinking, thoughtful implementation and software that earns its place in someone&apos;s day.</p>
-              <div className="about-facts">
-                <div><b>01</b><span>Product-minded<br />engineering</span></div>
-                <div><b>02</b><span>Comfortable across<br />the stack</span></div>
-                <div><b>03</b><span>Always learning<br />what&apos;s underneath</span></div>
-              </div>
+            <div className="about-main">
+              <p>
+                I like knowing why something behaves the way it does, not just getting the happy
+                path to compile. That curiosity has pulled me from shipping Flutter mobile apps
+                and TypeScript web products into studying how memory, threads, and smart contracts
+                behave under real constraints.
+              </p>
+              <p>
+                Right now I spend a lot of my independent engineering time in Modern C++, working
+                with concurrency, multithreading, and graphics via SFML, alongside Solidity and
+                Foundry testing for non-custodial on-chain logic.
+              </p>
+            </div>
+
+            <aside className="exploring-panel">
+              <div className="exploring-head">CURRENTLY IN THE WORKSHOP</div>
+              <ul className="square-list">
+                <li>
+                  <strong>Modern C++ &amp; Concurrency:</strong> std::jthread, stop_token,
+                  shared_mutex, lock-free pre-checks, and ThreadSanitizer workflows.
+                </li>
+                <li>
+                  <strong>Graphics &amp; Real-Time Loops:</strong> SFML 3.0 rendering decoupled from
+                  worker threads via double-buffered snapshots.
+                </li>
+                <li>
+                  <strong>Smart Contract Engineering:</strong> Solidity 0.8.x vault patterns,
+                  ERC-20 edge cases, and invariant-driven Foundry testing.
+                </li>
+                <li>
+                  <strong>Practical Product Engineering:</strong> Clean Flutter, Dart, and web
+                  interfaces backed by solid database and payment integrations.
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer" id="contact">
+        <div className="footer-inner">
+          <div className="footer-lead">
+            <span className="pixel-badge badge-orange">CONTACT // OPEN TO CONVERSATIONS</span>
+            <h2>Have an engineering role or technical project to discuss?</h2>
+            <p>
+              Reach out on LinkedIn or inspect my code and commit history directly on GitHub.
+            </p>
+            <div className="footer-actions">
+              <a
+                className="btn-arcade"
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CONNECT ON LINKEDIN <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="btn-footer-outline"
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GITHUB / SLEEPERSUBJECT13 <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-        </section>
 
-        <footer className="footer" id="contact">
-          <div className="footer-top">
-            <span className="footer-kicker">HAVE SOMETHING INTERESTING IN MIND?</span>
-            <h2>Let&apos;s make<br /><em>it work.</em></h2>
-            <a className="footer-email" href="https://linkedin.com/in/jimkelly-nzioka-3890b33b2">Start a conversation <Arrow diagonal /></a>
+          <div className="footer-bar">
+            <a className="footer-wordmark" href="#top">
+              [JM] BACK TO TOP <span aria-hidden="true">^</span>
+            </a>
+            <span>NAIROBI, KENYA // SLEEPERSUBJECT13.GITHUB.IO</span>
+            <span>2026 JIMKELLY NZIOKA</span>
           </div>
-          <div className="footer-bottom">
-            <a className="wordmark footer-mark" href="#top">JM<span>·</span></a>
-            <span>DESIGNED WITH INTENT. BUILT WITH CURIOSITY.</span>
-            <div><a href="https://github.com/sleepersubject13" target="_blank" rel="noreferrer">GITHUB <Arrow diagonal /></a><a href="https://linkedin.com/in/jimkelly-nzioka-3890b33b2" target="_blank" rel="noreferrer">LINKEDIN <Arrow diagonal /></a></div>
-            <span>© 2026 JIMKELLY MUTUA</span>
-          </div>
-        </footer>
-      </div>
-    </main>
+        </div>
+      </footer>
+    </div>
   );
 }
