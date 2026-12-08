@@ -10,7 +10,8 @@ export const LINKS = {
   firefoxBug2051535: "https://bugzilla.mozilla.org/show_bug.cgi?id=2051535",
   firefoxPhabD349483: "https://phabricator.services.mozilla.com/D349483",
   firefoxBug2068471: "https://bugzilla.mozilla.org/show_bug.cgi?id=2068471",
-  firefoxPhabD349806: "https://phabricator.services.mozilla.com/D349806"
+  firefoxPhabD349806: "https://phabricator.services.mozilla.com/D349806",
+  firefoxBug2068471LandedCommit: "https://github.com/mozilla-firefox/firefox/commit/5c78a7db4d52",
 } as const;
 
 export interface CochleaThreadSpec {
@@ -242,18 +243,20 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
         id: "Bug #2068471",
         scope: "XPCOM & Shutdown Infrastructure",
         title: "Consolidate nsTerminator test hooks into nsITerminatorTest",
-        status: "Under Review",
-        statusTone: "review",
+        status: "Landed",
+        statusTone: "accepted",
         highlights: [
           "Refactored Firefox's shutdown testing interfaces across C++, XPIDL, JavaScript, and TypeScript.",
           "Removed obsolete nsIObserver inheritance, component registration, and an unused configuration preference.",
           "Consolidated test functionality into a dedicated XPCOM interface.",
-          "Addressed automated code review feedback and introduced regression coverage for invalid shutdown phase names.",
-          "Passed all 68 automated regression checks, compilation, linting, and browser startup and shutdown testing."
+          "Addressed automated and human code review feedback, reused canonical shutdown phase names, and introduced regression coverage for invalid phase names.",
+          "Passed all 68 automated regression checks, compiled Firefox with zero compiler warnings, and passed all formatting and linting checks.",
+          "Approved by Jens Stutte and the crash reporting reviewers, and landed in Firefox's autoland repository on December 8, 2026."
         ],
         links: [
           { label: "Bugzilla #2068471", url: LINKS.firefoxBug2068471 },
-          { label: "Phabricator D349806", url: LINKS.firefoxPhabD349806 }
+          { label: "Phabricator D349806", url: LINKS.firefoxPhabD349806 },
+          { label: "Landed Commit", url: LINKS.firefoxBug2068471LandedCommit },
         ]
       }
     ]
