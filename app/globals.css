@@ -1512,7 +1512,7 @@ p {
 .oss-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .oss-card {
@@ -1520,6 +1520,36 @@ p {
   border: var(--border-ink);
   box-shadow: var(--shadow-ink);
   padding: 26px;
+}
+
+.oss-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.oss-project-name {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.oss-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.oss-entry + .oss-entry {
+  padding-top: 22px;
+  border-top: 1px dashed var(--ink-muted);
 }
 
 .oss-card-top {
@@ -1562,9 +1592,17 @@ p {
   padding: 6px 10px;
   display: inline-block;
   font-size: 14px;
+  word-break: break-word;
+}
+
+.oss-highlights {
+  margin-bottom: 4px;
 }
 
 .oss-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 18px;
 }
 

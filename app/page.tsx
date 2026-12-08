@@ -6,7 +6,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import {
   EXPERIENCE,
   LINKS,
-  OPEN_SOURCE_CONTRIBUTIONS,
+  OPEN_SOURCE_PROJECTS,
   SKILL_CATEGORIES
 } from "./data/portfolio";
 
@@ -384,45 +384,77 @@ export default function Home() {
         <section className="content-section section-tinted" id="open-source">
           <SectionHeader
             code="04 // OPEN SOURCE"
-            title="Upstream contributions."
-            aside="Fixing rough edges encountered while building real applications."
+            title="Open source contributions."
+            aside="Upstream patches across Mozilla Firefox internals and Dart tooling."
           />
 
           <div className="oss-list">
-            {OPEN_SOURCE_CONTRIBUTIONS.map((item) => (
-              <article className="oss-card" key={item.prUrl}>
-                <div className="oss-card-top">
+            {OPEN_SOURCE_PROJECTS.map((group) => (
+              <article className="oss-card" key={group.project}>
+                <div className="oss-group-header">
                   <div className="oss-repo-meta">
-                    <span className="pixel-badge badge-yuzu">{item.status}</span>
+                    <h3 className="oss-project-name">{group.project}</h3>
+                    <span className="mono-meta">{group.roleTag}</span>
+                  </div>
+                  {group.repoUrl && group.repoLabel ? (
                     <a
-                      href={item.repoUrl}
+                      href={group.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="oss-repo-link"
                     >
-                      {item.repo} <span aria-hidden="true">↗</span>
+                      {group.repoLabel} <span aria-hidden="true">↗</span>
                     </a>
-                    <span className="mono-meta">{item.type}</span>
-                  </div>
-                  <span className="oss-pr-num">{item.prNumber}</span>
+                  ) : null}
                 </div>
 
-                <h3 className="oss-pr-title">
-                  <code>{item.prTitle}</code>
-                </h3>
+                <div className="oss-entries">
+                  {group.contributions.map((item) => (
+                    <div className="oss-entry" key={item.id}>
+                      <div className="oss-card-top">
+                        <div className="oss-repo-meta">
+                          <span
+                            className={`pixel-badge ${
+                              item.statusTone === "accepted" ? "badge-yuzu" : "badge-orange"
+                            }`}
+                          >
+                            {item.status}
+                          </span>
+                          <span className="mono-meta">{item.scope}</span>
+                        </div>
+                        <span className="oss-pr-num">{item.id}</span>
+                      </div>
 
-                <p className="project-summary">{item.summary}</p>
-                <p className="project-detail">{item.details}</p>
+                      <h4 className="oss-pr-title">
+                        <code>{item.title}</code>
+                      </h4>
 
-                <div className="oss-card-foot">
-                  <a
-                    className="arcade-link arcade-link-dark"
-                    href={item.prUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    VIEW MERGED PR ON GITHUB <span aria-hidden="true">↗</span>
-                  </a>
+                      {item.summary ? <p className="project-summary">{item.summary}</p> : null}
+                      {item.details ? <p className="project-detail">{item.details}</p> : null}
+
+                      {item.highlights && item.highlights.length > 0 ? (
+                        <ul className="square-list oss-highlights">
+                          {item.highlights.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      <div className="oss-card-foot">
+                        {item.links.map((link) => (
+                          <a
+                            key={link.url}
+                            className="arcade-link arcade-link-dark"
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label.toUpperCase()} <span aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </article>
             ))}

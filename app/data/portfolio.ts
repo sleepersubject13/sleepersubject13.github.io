@@ -6,7 +6,11 @@ export const LINKS = {
   ethglobalShowcase: "https://ethglobal.com/showcase/travel-protocol-1skiq",
   ethglobalCertificate: "/documents/ethglobal-brussels-2024-certificate.pdf",
   web3dartRepo: "https://github.com/xclud/web3dart",
-  web3dartPr: "https://github.com/xclud/web3dart/pull/170"
+  web3dartPr: "https://github.com/xclud/web3dart/pull/170",
+  firefoxBug2051535: "https://bugzilla.mozilla.org/show_bug.cgi?id=2051535",
+  firefoxPhabD349483: "https://phabricator.services.mozilla.com/D349483",
+  firefoxBug2068471: "https://bugzilla.mozilla.org/show_bug.cgi?id=2068471",
+  firefoxPhabD349806: "https://phabricator.services.mozilla.com/D349806"
 } as const;
 
 export interface CochleaThreadSpec {
@@ -187,31 +191,92 @@ export const EXPERIENCE: ExperienceItem[] = [
   }
 ];
 
-export interface OpenSourceContribution {
-  repo: string;
-  repoUrl: string;
-  prNumber: string;
-  prUrl: string;
-  prTitle: string;
-  status: "MERGED";
-  type: string;
-  summary: string;
-  details: string;
+export interface OpenSourceLink {
+  label: string;
+  url: string;
 }
 
-export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
+export interface OpenSourceContribution {
+  id: string;
+  scope: string;
+  title: string;
+  status: string;
+  statusTone: "accepted" | "review";
+  summary?: string;
+  details?: string;
+  highlights?: string[];
+  links: OpenSourceLink[];
+}
+
+export interface OpenSourceProject {
+  project: string;
+  roleTag: string;
+  repoLabel?: string;
+  repoUrl?: string;
+  contributions: OpenSourceContribution[];
+}
+
+export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   {
-    repo: "xclud/web3dart",
+    project: "Mozilla Firefox",
+    roleTag: "C++ & XPCOM Contributor",
+    contributions: [
+      {
+        id: "Bug #2051535",
+        scope: "C++ // DOM Command Handling",
+        title: "Remove dead assignments in nsCommandManager.cpp",
+        status: "Landed, Firefox 164",
+        statusTone: "accepted",
+        highlights: [
+          "Resolved a Clang static analysis issue in Firefox's DOM command handling component.",
+          "Removed redundant assignments in GetCommandState() and DoCommand() while preserving existing behaviour.",
+          "Built Firefox Nightly from source and validated the patch through compilation, formatting checks, and runtime testing.",
+          "Reviewed and accepted by Mozilla engineer Sylvestre Ledru."
+        ],
+        links: [
+          { label: "Bugzilla #2051535", url: LINKS.firefoxBug2051535 },
+          { label: "Phabricator D349483", url: LINKS.firefoxPhabD349483 }
+        ]
+      },
+      {
+        id: "Bug #2068471",
+        scope: "XPCOM & Shutdown Infrastructure",
+        title: "Consolidate nsTerminator test hooks into nsITerminatorTest",
+        status: "Under Review",
+        statusTone: "review",
+        highlights: [
+          "Refactored Firefox's shutdown testing interfaces across C++, XPIDL, JavaScript, and TypeScript.",
+          "Removed obsolete nsIObserver inheritance, component registration, and an unused configuration preference.",
+          "Consolidated test functionality into a dedicated XPCOM interface.",
+          "Addressed automated code review feedback and introduced regression coverage for invalid shutdown phase names.",
+          "Passed all 68 automated regression checks, compilation, linting, and browser startup and shutdown testing."
+        ],
+        links: [
+          { label: "Bugzilla #2068471", url: LINKS.firefoxBug2068471 },
+          { label: "Phabricator D349806", url: LINKS.firefoxPhabD349806 }
+        ]
+      }
+    ]
+  },
+  {
+    project: "web3dart",
+    roleTag: "Dart Contributor",
+    repoLabel: "xclud/web3dart",
     repoUrl: LINKS.web3dartRepo,
-    prNumber: "PR #170",
-    prUrl: LINKS.web3dartPr,
-    prTitle: "docs: clarify EthereumAddress import from wallet package",
-    status: "MERGED",
-    type: "Documentation",
-    summary:
-      "Accepted upstream documentation fix clarifying where EthereumAddress lives when integrating web3dart into Dart and Flutter apps.",
-    details:
-      "While integrating web3dart in a Flutter project, Web3Client.getBalance() expects EthereumAddress, which is not exported by web3dart.dart alone. Updated the README to document adding and importing the wallet package and corrected the transaction code example."
+    contributions: [
+      {
+        id: "PR #170",
+        scope: "Documentation",
+        title: "docs: clarify EthereumAddress import from wallet package",
+        status: "Merged",
+        statusTone: "accepted",
+        summary:
+          "Improved the documentation and transaction example for web3dart, a Dart library for interacting with Ethereum.",
+        details:
+          "While integrating web3dart in a Flutter project, Web3Client.getBalance() expects EthereumAddress, which is not exported by web3dart.dart alone. Updated the README to document adding and importing the wallet package and corrected the transaction code example.",
+        links: [{ label: "GitHub PR #170", url: LINKS.web3dartPr }]
+      }
+    ]
   }
 ];
 
