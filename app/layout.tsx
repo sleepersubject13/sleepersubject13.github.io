@@ -1,33 +1,40 @@
 import type { Metadata } from "next";
-import {
-  Chakra_Petch,
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Silkscreen
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const chakraPetch = Chakra_Petch({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const chakraPetch = localFont({
+  src: [
+    { path: "./fonts/chakra-petch-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/chakra-petch-700.woff2", weight: "700", style: "normal" }
+  ],
+  display: "swap",
   variable: "--font-display"
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const ibmPlexSans = localFont({
+  src: "./fonts/ibm-plex-sans-400.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
   variable: "--font-sans"
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-600.woff2", weight: "600", style: "normal" }
+  ],
+  display: "swap",
   variable: "--font-mono"
 });
 
-const silkscreen = Silkscreen({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const silkscreen = localFont({
+  src: [
+    { path: "./fonts/silkscreen-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/silkscreen-700.woff2", weight: "700", style: "normal" }
+  ],
+  display: "swap",
   variable: "--font-pixel"
 });
 
